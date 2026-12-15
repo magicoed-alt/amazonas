@@ -55,9 +55,9 @@ a{color:inherit;text-decoration:none}
 /* ===== início ===== */
 .tiles{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 4px;scrollbar-width:none}
 .tiles::-webkit-scrollbar,.hs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
-.tile{flex:none;width:147px;margin-right:8px;text-align:center}
-.tile .b{height:98px;border-radius:12px;background:#ff6a00;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.tile .b img{height:84px}
+.tile{flex:none;width:150px;margin-right:8px;text-align:center}
+.tile .b{height:98px;border-radius:12px;background:#0b4a42;overflow:hidden}
+.tile .b img{width:100%;height:100%;object-fit:cover}
 .tile .l{font-size:16px;line-height:20px;margin-top:8px;height:40px;overflow:hidden}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px;padding:12px 16px}
 .card{border:1px solid #d5d9d9;border-radius:14px;padding:14px 12px 12px;background:#fff}
@@ -66,16 +66,16 @@ a{color:inherit;text-decoration:none}
 .q4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px}
 .q4 .it{background:#f7f7f7;border-radius:8px;overflow:hidden}
 .q4 .it .im{height:150px;display:flex;align-items:center;justify-content:center}
-.q4 .it .im img{height:118px}
+.q4 .it .im img{max-height:140px;max-width:92%;object-fit:contain;mix-blend-mode:multiply}
 .q4 .it .n{font-size:15px;padding:0 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q4 .tx{background:#f7f7f7;border-radius:8px;padding:10px 6px}
 .q4 .tx .n{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.promo{border-radius:16px;background:linear-gradient(160deg,#0b7a43,#06602f);color:#fff;padding:16px 14px;position:relative;overflow:hidden;min-height:380px}
+.promo{border-radius:16px;background:#016740;color:#fff;padding:16px 14px;position:relative;overflow:hidden;min-height:560px}.promo .k,.promo .h,.promo .pill{position:relative;z-index:2}
 .promo .k{font-size:21px}
 .promo .h{font-size:34px;line-height:37px;font-weight:800;letter-spacing:-.5px;margin-top:4px}
 .pill{display:inline-block;background:#fff;color:#111;font-weight:800;font-size:15px;padding:5px 8px 3px;border-radius:5px;margin:14px 4px 0 0;border-bottom:3px solid #ff6a00}
 .promo .art{position:absolute;left:0;right:0;bottom:10px;height:52%;display:flex;align-items:flex-end;justify-content:center}
-.promo .art{padding:0 6px}.promo .art img{height:150px;max-width:44%;object-fit:contain;margin:0 -4px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
+.promo img.ban{position:absolute;left:0;bottom:0;width:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%)}.promo .art{padding:0 6px}.promo .art img{height:150px;max-width:44%;object-fit:contain;margin:0 -4px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
 .promo .art img.sm{height:100px;max-width:30%}
 .strip{background:#a3166b;padding:14px 0 18px;margin:8px 0}
 .strip h2{color:#fff;margin:0 16px 10px;font-size:24px;font-weight:700}
@@ -83,7 +83,7 @@ a{color:inherit;text-decoration:none}
 .hs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 16px}
 .dc{flex:none;width:147px;background:#fff;border-radius:10px;margin-right:8px;padding:8px 6px 10px}
 .dc .im{height:130px;display:flex;align-items:center;justify-content:center}
-.dc .im img{height:112px}
+.dc .im img{max-height:126px;max-width:100%;object-fit:contain}
 .dc .n{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
 .offr{margin-top:6px;font-size:13px;display:flex;align-items:center}
 .offr .r{background:#cc0c39;color:#fff;padding:3px 6px;border-radius:2px;font-weight:600}
@@ -108,7 +108,7 @@ a{color:inherit;text-decoration:none}
 .chipwrap{border-bottom:1px solid #ddd;padding-bottom:8px;box-shadow:0 2px 3px rgba(0,0,0,.04)}
 .sep{height:18px;background:linear-gradient(#f0f2f2,#fff);margin:6px 0 4px}
 .brand{display:flex;align-items:center;padding:12px 4px}
-.brand .lg{font-family:"Snell Roundhand","Brush Script MT",cursive;font-size:30px;color:#9a6a3a;font-weight:700;width:118px;text-align:center;border-right:1px solid #ddd;padding-right:6px;line-height:32px}
+.brand .lg{font-family:"Snell Roundhand","Brush Script MT",cursive;font-size:21px;white-space:nowrap;overflow:hidden;color:#9a6a3a;font-weight:700;width:118px;text-align:center;border-right:1px solid #ddd;padding-right:6px;line-height:32px}
 .brand .bn{padding-left:14px}
 .brand .bn b{font-size:19px;letter-spacing:.2px}
 .brand .bn div{font-size:13px;color:#565959;margin-top:4px}
@@ -116,12 +116,12 @@ a{color:inherit;text-decoration:none}
 .bcards{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 4px 8px}
 .bc{flex:none;width:400px;height:250px;border:1px solid #e3e6e6;margin-right:8px;display:flex}
 .bc .im{width:50%;background:#f7f7f7;display:flex;align-items:center;justify-content:center}
-.bc .im img{width:62%}
+.bc .im img{width:86%;mix-blend-mode:multiply}
 .bc .tx{width:50%;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;font-size:16px}
 .note{font-size:13px;color:#565959;padding:10px 8px 6px}
 .prod{display:flex;border:1px solid #e3e6e6;margin:0 8px 8px;background:#fff;position:relative}
 .prod .pic{width:40.5%;flex:none;background:#f7f7f7;position:relative;display:flex;align-items:center;justify-content:center;min-height:290px}
-.prod .pic img.p{width:72%;max-height:300px;object-fit:contain}
+.prod .pic img.p{width:84%;max-height:330px;object-fit:contain;mix-blend-mode:multiply}
 .prod .pic img.ph{width:100%;height:100%;position:absolute;left:0;top:0;object-fit:contain;padding:8% 9%}
 .cmp{position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
 .bdg{position:absolute;left:5px;top:5px;color:#fff;font-size:14px;padding:3px 6px 2px;border-radius:0 3px 3px 0;z-index:2}
@@ -156,7 +156,7 @@ a{color:inherit;text-decoration:none}
 .two{display:flex;padding:0 4px 8px}
 .two .prod{flex:1;flex-direction:column;margin:0 4px}
 .two .prod .pic{width:100%;min-height:290px}
-.two .prod .pic img.p{width:56%}
+.two .prod .pic img.p{width:62%}
 .rel{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px;padding:8px}
 .rel div{border:1px solid #d5d9d9;border-radius:4px;height:52px;display:flex;align-items:center;padding-left:20px;font-size:15px}
 .rel div span{margin-left:60px}
@@ -275,10 +275,7 @@ a{color:inherit;text-decoration:none}
 
  <div class="sec">
   <h4>Como a mágica funciona</h4>
-  <div class="chk"><input type="checkbox" id="cAuto"> Abrir a página do produto sozinho depois que o espectador parar</div>
-  <label>Segundos até abrir sozinho</label>
-  <select id="cAutoS"><option value="1">1 s</option><option value="1.5">1,5 s</option><option value="2">2 s</option><option value="3">3 s</option></select>
-  <div class="hint">O espectador rola a busca rápido e toca na tela: a rolagem para e o produto debaixo do dedo vira o produto forçado. Se ele tocar num produto com a tela parada, abre direto a página do produto forçado. Qualquer produto tocado abre sempre o produto forçado.</div>
+  <div class="hint">Na busca, o espectador rola a tela à vontade. Quando ele tocar em qualquer lugar da tela (rolando ou parada), abre a página do produto forçado. Na lista, o produto forçado fica exatamente onde ele tocou. Arrastar não dispara; só um toque.</div>
  </div>
 
  <button class="b pri" id="cSave">Salvar e fechar</button>
@@ -289,7 +286,7 @@ a{color:inherit;text-decoration:none}
 <script>
 (function(){
 'use strict';
-var VERSION='v1.0';
+var VERSION='v1.1';
 
 /* ---------- utilidades ---------- */
 function $(id){return document.getElementById(id);}
@@ -311,77 +308,51 @@ function dayStr(off){var d=new Date();d.setDate(d.getDate()+off);var s=d.getDate
 function beforeXmas(off){var d=new Date();d.setDate(d.getDate()+off);return d.getMonth()===11&&d.getDate()<=24;}
 var now=new Date();
 var THEME=(now.getMonth()===11&&now.getDate()<=25)?'Natal':((now.getMonth()<=2)?'Verão':'Ofertas');
-function img(n){return 'img/'+n+'.png';}
+function img(n){return 'img/'+n+(n.indexOf('.')<0?'.jpg':'');}
 function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(function(){e.style.display='none';},1400);}
 
 /* ---------- produtos de enchimento ---------- */
 // [imagem, título, nota, avaliações, compras, preço, antigo, selo, patrocinado, cupom, entrega(dias), extra]
 var P=[
-['headphone','Fone de Ouvido Bluetooth Sem Fio Over-Ear com Cancelamento de Ruído, 60h de Bateria, Microfone Embutido e Estojo de Viagem',4.6,3412,'1 mil',18990,24990,'best',1,20,1],
-['crystal_ball','Luminária de Mesa LED Bola de Cristal 3D com Base de Madeira (Sistema Solar), Presente Criativo para Quarto',4.3,663,'700',1900,2990,'best',0,10,2,'fast'],
-['rose','Rosa Eterna Encantada na Redoma de Vidro com Luz LED, Presente Romântico para Namorada, Esposa e Mãe',4.7,3104,'2 mil',7990,9990,'deal',1,20,1],
-['notebook','Diário de Viagem em Couro Vintage A6, Capa Multifuncional em Couro PU para Caderno com Folhas Soltas em Branco e Papel Sem Pauta',4.8,201,'500',7505,7900,null,0,20,0,'stock2'],
-['handbag','Kit Bolsa Feminina Tipo Sacola em Couro Sintético Estruturada + Necessaire, Alça de Mão e Bolso Interno',4.5,4199,'300',5690,6990,null,0,0,1,'sw'],
-['watch','Relógio Smartwatch Esportivo à Prova d\'Água com Monitor de Frequência Cardíaca, Notificações e Pulseira de Silicone',4.3,1208,'500',12999,0,'choice',0,10,1],
-['chocolate_bar','Kit Barras de Chocolate ao Leite Gourmet 6 Unidades Sabores Sortidos em Caixa de Presente',4.8,2205,'1 mil',5490,0,'best',1,0,3],
-['lotion_bottle','Kit Banho Diário Chá Branco e Gengibre, Hidratante Corporal e Sabonete Líquido em Caixa de Madeira',4.9,645,'1 mil',7599,7999,'best',0,20,8,'stock3'],
-['camera','Câmera Instantânea Retrô com Flash Automático e Filme Colorido, Ideal para Presentear Amigos e Família',4.6,1024,'200',44990,52990,null,1,20,2],
-['studio_microphone','Caixa de Som Karaokê com Dois Microfones Sem Fio RGB Portátil USB, Conexão Bluetooth e Efeitos de Voz Divertidos',4.2,457,'500',3999,0,'best',0,10,1],
-['game_die','Jogo de Tabuleiro Clássico para a Família, 2 a 6 Jogadores, Diversão para Todas as Idades a Partir de 8 Anos',4.8,3019,'1 mil',11990,13990,null,0,0,1],
-['teapot','Bule de Porcelana com Infusor de Aço Inox 800ml para Chá e Café, Design Clássico Elegante',4.7,311,'100',6990,0,null,1,0,4],
-['hot_beverage','LYOR - Conjunto 2 Canecas em Vidro para Café com Frase, Capacidade 220ml',4.8,504,'400',1998,2440,'best',0,10,4,'cg'],
-['candle','Vela Aromática Perfumada em Pote de Vidro, Lavanda e Baunilha, 45 Horas de Queima',4.6,1890,'1 mil',2990,0,null,0,0,1],
-['sunglasses','Óculos de Sol Unissex com Proteção UV400, Lentes Polarizadas e Estojo Rígido',4.4,947,'300',7990,9990,'choice',1,20,2],
-['backpack','Mochila Feminina Resistente à Água com Compartimento para Notebook 15,6", Alças Acolchoadas',4.6,4012,'500',11990,0,null,0,0,1,'sw'],
-['books','Box Coleção de Livros Clássicos da Literatura, 3 Volumes, Edição Especial Capa Dura',4.9,6771,'1 mil',9990,14990,'best',0,0,1],
-['puzzle_piece','Quebra-Cabeça 1000 Peças Paisagem Colorida, Jogo para Adultos e Família',4.7,1418,'300',5990,0,null,1,10,3],
-['ring','Conjunto Ponto de Luz Banhado a Prata 925, Colar Veneziana 45cm + Brincos Zircônia, Semijoia Antialérgica com Caixa',5.0,24,'200',8075,8500,'best',1,20,1],
-['soccer_ball','Bola de Futebol de Campo Oficial Tamanho 5, Costurada à Mão, Alta Durabilidade',4.6,2887,'500',8990,0,null,0,0,2],
-['alarm_clock','Despertador Retrô Analógico Silencioso com Luz Noturna, Decoração de Quarto',4.3,771,'200',3990,0,null,0,10,1,'cg'],
-['wine_glass','Kit Abridor de Vinho Elétrico 4 Peças com Saca-Rolhas Automático, Bico Dosador, Cortador de Lacre e Tampa a Vácuo',4.5,185,'100',12990,14990,null,0,0,5],
-['laptop','Notebook Ultrafino 14 Polegadas, 8GB RAM, SSD 256GB, Tela Full HD, Teclado em Português',4.4,689,'100',219900,269900,'deal',1,0,2],
-['video_game','Controle Sem Fio para Console e PC, Vibração Dupla, Bateria Recarregável e Conexão Bluetooth',4.6,5302,'1 mil',17990,0,'best',0,0,1],
-['popcorn','Pipoqueira Elétrica sem Óleo 1200W, Pipoca Saudável e Crocante em 3 Minutos',4.6,5611,'1 mil',9990,12990,'deal',0,20,1],
-['magic_wand','Kit de Mágica Infantil com 75 Truques, Varinha, Cartas e Manual Ilustrado Passo a Passo',4.7,1152,'300',12990,0,null,1,0,2],
-['lipstick','Kit Batom Matte Longa Duração 6 Cores Hidratante, Presente Feminino com Nécessaire',4.4,877,'300',4990,5990,null,0,10,1],
-['luggage','Mala de Viagem de Bordo 10kg Rígida com Rodas 360° e Cadeado TSA',4.6,3208,'1 mil',24990,0,'choice',0,0,2,'sw'],
-['yarn','Kit Tricô e Crochê Iniciante com Novelos, Agulhas e Acessórios em Estojo',4.6,389,'100',6990,0,null,1,10,4],
-['potted_plant','Kit Plantas Suculentas Naturais com Vaso de Cerâmica, Decoração de Mesa e Escritório',4.4,512,'200',4990,0,null,0,0,3],
-['light_bulb','Lâmpada Inteligente Wi-Fi RGB 10W, Compatível com Assistentes de Voz e Aplicativo',4.5,9410,'2 mil',3990,5990,'deal',0,0,1],
-['running_shoe','Tênis Esportivo Masculino Leve para Caminhada e Corrida, Solado Antiderrapante e Respirável',4.2,1733,'400',13990,17990,null,1,20,2,'sw'],
-['nesting_dolls','Boneca Matrioska de Madeira Pintada à Mão 5 Peças, Decoração e Coleção',4.8,167,'50',8990,0,null,0,0,6],
-['television','Smart TV 32" HD com Wi-Fi, Aplicativos de Streaming e 2 Entradas HDMI',4.6,8902,'2 mil',99900,129900,'best',0,0,1],
-['chess_pawn','Jogo de Xadrez Profissional em Madeira com Tabuleiro Dobrável 40 cm e Estojo',4.7,744,'200',13990,0,null,1,0,3],
-['radio','Rádio Retrô Portátil Bluetooth AM/FM com Caixa de Som, Recarregável',4.2,530,'100',11990,0,null,0,10,2],
-['socks','Kit 6 Pares de Meias Coloridas Divertidas em Algodão, Tamanho Único',4.7,1996,'1 mil',3990,0,'best',0,0,1,'sw'],
-['framed_picture','Porta-Retrato Digital 10" Wi-Fi com Tela Touch, Compartilhe Fotos pelo Aplicativo',4.3,291,'50',32990,0,null,1,20,2],
-['umbrella','Guarda-Chuva Automático Reforçado Anti-Vento, Abre e Fecha com um Botão',4.6,2744,'500',5990,0,null,0,0,1],
-['cookie','Cookies Artesanais com Gotas de Chocolate, Lata de Presente 300g',4.8,402,'200',4290,0,null,0,0,2],
-['musical_keyboard','Teclado Musical Infantil 61 Teclas com Microfone e Suporte para Partitura',4.4,602,'100',29990,34990,null,1,20,3],
-['bouquet','Buquê de Flores Artificiais Premium com Embalagem para Presente, Rosas e Margaridas',4.3,226,'100',6490,0,null,0,0,2],
-['video_camera','Câmera de Ação 4K à Prova d\'Água com Estabilizador e Kit de Acessórios',4.2,1377,'200',24990,0,null,1,0,2],
-['honey_pot','Mel Puro Silvestre 500g em Pote de Vidro, Produção Artesanal',4.9,1322,'500',3690,0,'best',0,0,1],
-['scarf','Cachecol de Tricô Macio Unissex para o Inverno, Várias Cores',4.5,318,'100',4590,0,null,0,10,2,'sw'],
-['telescope','Telescópio Astronômico Infantil com Tripé e Lentes de Aumento, Brinquedo Educativo',4.3,219,'50',18990,0,null,1,20,4],
-['fountain_pen','Caneta Tinteiro Executiva em Metal com Estojo de Presente',4.7,133,'50',7990,0,null,0,0,2],
-['mobile_phone','Smartphone 128GB Tela 6,5" Câmera Dupla 50MP, Bateria de 5000mAh',4.5,3877,'1 mil',109900,139900,'deal',0,0,1],
-['t-shirt','Camiseta Básica Masculina 100% Algodão Gola Redonda',4.5,7102,'2 mil',2990,0,null,0,0,1,'sw'],
-['basket','Cesta de Vime Decorativa com Alças para Presente e Café da Manhã',4.5,288,'100',5490,0,null,1,10,3],
-['joystick','Mini Console Retrô com 500 Jogos Clássicos, Joystick e Saída para TV',4.0,1604,'300',12990,0,null,0,0,2],
-['dress','Vestido Midi Feminino Soltinho com Alças Finas, Tecido Leve',4.3,876,'300',7990,0,null,0,0,2,'sw'],
-['mirror','Espelho de Mesa com Luz LED Touch e Moldura Decorativa',4.4,742,'200',6990,0,null,1,20,1],
-['kite','Pipa Colorida Grande com Linha e Carretel, Diversão ao Ar Livre',4.2,77,'50',2490,0,null,0,0,4],
-['crown','Kit Fantasia Infantil Coroa de Princesa com Varinha e Acessórios',4.5,906,'300',3490,0,null,0,0,1],
-['bottle_with_popping_cork','Kit Espumante com Duas Taças de Cristal e Caixa Decorada para Presente',4.6,412,'200',13990,15990,null,1,0,2],
-['skateboard','Skate Completo Infantil e Juvenil com Rolamentos ABEC-7 e Lixa Antiderrapante',4.4,402,'100',14990,0,null,0,10,3],
-['ballet_shoes','Sapatilha de Balé Infantil em Cetim Rosa com Elástico',4.6,391,'100',3990,0,null,0,0,2],
-['coat','Jaqueta Trench Coat Feminina Clássica com Cinto, Bege',4.4,231,'50',18990,0,null,1,0,5],
-['diving_mask','Kit Máscara de Mergulho e Snorkel Antiembaçante, Adulto',4.4,520,'100',6990,0,null,0,10,2],
-['keyboard','Teclado Sem Fio Silencioso Slim, Compatível com Computador, Tablet e Celular',4.5,1640,'500',8990,0,null,0,0,1],
-['top_hat','Cartola de Feltro Preta Clássica para Fantasia, Show e Festas',4.3,88,'50',4990,0,null,0,0,3],
-['shopping_bags','Kit 3 Ecobags Reutilizáveis Dobráveis Estampadas, Sacolas de Compras',4.5,412,'100',2990,0,null,1,0,2]
+['blocos','Blocos Magnéticos de Natal 150 Peças, Kit de Montar Infantil com Peças Magnéticas Temáticas, Brinquedo Criativo para Construções Natalinas, Presente Educativo para Crianças a Partir de 3 Anos no Natal',4.6,7,'200',6640,6990,null,1,20,1],
+['isolante','NAUTIKA, Isolante Térmico Aluminizado em Eva para 1 Pessoa, Preto.',4.7,1071,'50',3732,6640,null,1,10,1],
+['luminaria','Top Luminária de Mesa Premium LED Recarregável com Relógio Digital, Controle Remoto, Abajur Touch 3 Tons Iluminação 360° Portátil USB para Quarto, Escritório, Leitura, Berçário, Presente Criativo',4.5,184,'100',2898,0,'choice',0,20,1,'cg'],
+['karaoke','Caixa de Som Karaokê Com Dois Microfones Sem Fio RGB Portátil USB Com Conexão Bluetooth Efeitos de Voz Divertidos | Iluminação LED Multicolor Som Potente | Diversão Crianças Adultos Sem Fio Auto Tune',4.2,457,'500',3999,0,'best',0,10,1],
+['churrasco','Kit Churrasco Madeirado, Conjunto 8 Peças, Facas Gourmet, Corte Navalha Antiaderente Premium - T2X Soluções (Madeirado)',4.7,384,'700',7210,7590,null,0,20,1],
+['vr','Heromask Óculos VR para Crianças 5-12 · Jogo Matemática Realidade Virtual | Tabuada e cálculo mental brincando em RV. Compatível iPhone/Android. Presente educativo original crianças',4.2,6068,'200',23655,29900,'best',1,20,14,'deal'],
+['colar','Conjunto Ponto de Luz Banhado a Prata 925 Colar Veneziana 45cm + Brincos Zircônia 6mm Semijoia Antialérgica Hipoalergênica Presente Namorada Esposa Mãe + Caixa',5.0,24,'200',8075,8500,'best',1,20,1],
+['kitbanho','Kit Banho Diário Chá Branco e Gengibre',4.9,645,'1 mil',7599,7999,'best',0,20,8,'stock3'],
+['necessaire','Bolsa de Higiene Pessoal Necessarie Viagem Vintage em Couro Masculina Feminina (MARROM)',4.4,140,'200',3990,0,null,0,10,1,'sw'],
+['pistola','Pistola de Massagem Profissional Elétrica – Massageador Muscular Portátil para Liberação Miofascial e Alívio da Dor, 4 Ponteiras, Silencioso, Cores Variadas',3.6,550,'50',4865,5490,null,1,20,8],
+['bolacristal','Luminária de Mesa LED Bola de Cristal 3D Space Brilhante (Sistema Solar)',4.3,663,'700',1900,2990,'best',0,10,2,'fast'],
+['astronauta','Projetor Astronauta com Estrelas e Lua Decoração Noturna Aconchegante Presente Criativo para Quarto Sala e Ambiente Luz de Projeção Decoração Noturna Projetor de LED Projeção Galáxias',4.1,92,'600',3899,0,null,0,10,1,'fast'],
+['lampada','Linda Lâmpada Líquida De 25 cm, Luz Noturna Tornado De 7 Cores | Lâmpada De Movimento Líquido, Luminária Decorativa Para Quarto, Setup Gamer, Presente Criativo',3.8,7,'50',5129,5999,'best',0,20,1,'deal'],
+['diario','Diário de Viagem em Couro Vintage A6, Capa Multifuncional em Couro PU Vintage Para Caderno de Viagem com Folhas Soltas em Branco e Papel Sem Pauta',4.8,201,'500',7505,7900,null,0,20,0,'stock2'],
+['bolsa','Kit Bolsa Feminina Tipo Sacola + Necessaire Willibags',4.5,4199,'300',5690,6990,null,0,0,1,'sw'],
+['almofada','Almofada Massageadora Cervical Shiatsu com Aquecimento – Massageador Elétrico para Pescoço, Costas e Lombar – Relaxamento Muscular e Alívio de Dores – Uso em Casa, Em Viagens, Escritório e Carro',5.0,2,'100',9015,9490,null,1,20,9],
+['rosa_led','Rosa Encantada Galáxia na Redoma de Vidro com Luz LED e Pétalas, Presente para Mulher, Mãe, Namorada, Esposa e Amiga',4.7,164,'200',10990,12990,null,1,0,2],
+['ferrero','Ferrero Collection Caixa de Bombons Sortidos Ferrero Rocher, Raffaello e Rondnoir, 16 Unidades, 172g',4.8,5420,'2 mil',5499,6290,'best',0,0,1],
+['projetor','Projetor Aurora Galáxia Luz Noturna 18 Cores com Controle Remoto e Caixa de Som Bluetooth, Presente Criativo para Quarto',4.4,5103,'1 mil',14999,18990,'best',0,0,1,'deal'],
+['barraluz','RGB Barra de Luz para Monitor, com 3 Temperaturas de Cor | Compatível com Monitores Curvos e Planos, Proteção Ocular, Brilho Ajustável sem Reflexo, Vários Modos, para Jogos e Trabalho',3.6,8,'',7600,8000,null,1,20,20],
+['necessaire_rosa','Kit 2 Nécessaires Femininas Listradas com Letra Inicial Bordada, Organizador de Maquiagem, Presente para Amiga (Rosa - A)',4.7,3011,'2 mil',7990,0,null,1,0,1,'swp'],
+['xicara','Xícara de Chá em Vidro Esmaltado com Colher, Borboleta e Rosa Vermelha, Presente para Mãe, Mulher e Avó',4.7,890,'300',6990,0,'choice',0,0,2],
+['cesta_rosa','Cesta de Presente Feminina 15 Peças com Copo Térmico, Manta, Máscara de Dormir e Mimos Cor-de-Rosa, Kit Aniversário',4.7,269,'1 mil',16990,19990,null,0,0,1,'deal'],
+['massageador','KNQZE Massageador de Pescoço e Ombros Shiatsu 4D Sem Fio com Aquecimento Massagem profunda para Pescoço, Ombros e Costas',4.4,1712,'',66499,69999,null,1,0,1],
+['quadro','Quadro Personalizado Estilo Player de Música em Acrílico com Foto e Base de Madeira com LED, Presente para Casal e Namorados',4.5,3904,'1 mil',5990,0,null,1,10,3],
+['echo','Echo Dot 5ª geração | Smart speaker com Alexa e som potente | Cor Preta',4.8,31254,'5 mil',38900,64900,'best',0,0,1,'deal'],
+['cesta_mind','Kit Presente Feminino 9 Peças com Caneca, Vela Aromática, Meias, Caderno e Sabonete, Cesta de Aniversário Happy Mind',4.8,1207,'1 mil',13990,0,null,0,10,2],
+['rosa_anjo','Rosa Preservada Natural na Redoma de Vidro em Formato de Anjo com Luz LED e Caixa de Presente',4.7,1733,'200',18990,0,null,0,0,3],
+['webcam','EMEET Piko 4K Webcam para streaming, foco automático AI, 3 microfones e 3 modos de vídeo',4.5,50,'',37999,39999,null,1,0,1],
+['controle','Controle Sem Fio DualSense para PS5 – Midnight Black',4.8,12043,'2 mil',38868,49990,null,0,0,1,'deal'],
+['cesta_lav','Kit Presente Feminino Lavanda com Copo Térmico, Sais de Banho, Vela Aromática e Meias, Cesta de Presente Relaxante',4.7,2005,'1 mil',12990,0,null,1,0,2],
+['chaleira','Chaleira Elétrica Inox 1,8L 1500W com Desligamento Automático e Base Giratória 360°',4.6,8812,'1 mil',8990,11990,null,0,10,1],
+['rosa_led2','Rosa Eterna Borboleta Colorida em Cúpula de Vidro com Luz LED, Presente Criativo para Ela',4.6,212,'300',8990,0,null,1,0,2],
+['switch','Bundle Nintendo Switch OLED + Super Mario Bros. Wonder + 12 meses de Nintendo Switch Online',4.9,4102,'500',184990,269990,null,0,0,1,'deal'],
+['elseve','Óleo Extraordinário Elseve L\'Oréal Paris Tratamento Sublime 100ml',4.8,25310,'5 mil',3490,4990,'best',0,0,1],
+['iphone15','Apple iPhone 15 (128 GB) – Preto',4.7,9120,'1 mil',379900,599900,null,0,0,1,'deal'],
+['argan','Óleo Reparador Argan Oil Lola Cosmetics 50ml, Reconstrutor para Cabelos Danificados',4.8,7421,'1 mil',2990,0,null,0,0,1]
 ];
-var SWC=[['#7a3d1d','#f1ead8','#111','#e9a9b3'],['#1f2b4a','#b22','#999','#fff'],['#333','#c8a27a','#4a5d3a']];
+var SWC=[['#7a3d1d','#111','#3a2216'],['#7a3d1d','#f1ead8','#111','#e9a9b3'],['#333','#c8a27a','#4a5d3a']];
 
 /* ---------- configuração ---------- */
 var DEF={
@@ -395,7 +366,7 @@ function loadCfg(){var s={};try{s=JSON.parse(localStorage.getItem('amz_cfg')||'{
 function saveCfg(){try{localStorage.setItem('amz_cfg',JSON.stringify(C));}catch(e){alert('Não consegui salvar (fotos grandes demais?). Tente com menos fotos.');}}
 loadCfg();
 function forced(){
- return {img:'teddy_bear',ph:C.photos.length?C.photos[0]:null,title:C.title,rate:+C.rate||4.8,rev:+String(C.rev).replace(/\D/g,'')||0,bought:C.bought,price:C.price,old:C.old,badge:C.badge||null,spon:C.spon,cpn:20,dlv:1,forced:true};
+ return {img:'teddy_bear.png',ph:C.photos.length?C.photos[0]:null,title:C.title,rate:+C.rate||4.8,rev:+String(C.rev).replace(/\D/g,'')||0,bought:C.bought,price:C.price,old:C.old,badge:C.badge||null,spon:C.spon,cpn:20,dlv:1,forced:true};
 }
 
 /* ---------- componentes ---------- */
@@ -409,17 +380,19 @@ function infoHTML(p,i){
  h+='<div class="ttl">'+esc(p.title)+'</div>';
  h+='<div class="rat"><span class="v">'+rateStr(p.rate)+'</span>'+stars(p.rate)+'<span>('+fmtInt(p.rev)+')</span></div>';
  if(p.bought)h+='<div class="bought">Mais de '+esc(p.bought)+' compras no mês passado</div>';
- if(p.badge==='deal')h+='<div class="dealb">Oferta</div>';
+ if(p.badge==='deal'||p.extra==='deal')h+='<div class="dealb">Oferta</div>';
  h+='<div class="price">'+priceHTML(p.price)+(p.old?'<span class="old">'+(i%3===0&&p.badge!=='deal'?'De: ':'')+'<s>'+moneyNS(p.old)+'</s></span>':'')+'</div>';
  var n=p.price>=20000?Math.min(10,Math.floor(p.price/2500)):(p.price>=7000?2:0);
  if(n>=2){h+='<div class="pix">à vista no Pix ou em até '+n+'x de '+moneyNS(Math.round(p.price*1.05/n))+' sem juros</div>';}
  if(p.cpn){h+=(p.extra==='cg'||i%5===2)?'<div class="cpn"><span class="g">Cupom de R$ '+p.cpn+',00</span> off disponível</div>':'<div class="cpn">Cupom de R$ '+p.cpn+',00 off disponível</div>';}
- h+='<div class="dlv">Entrega GRÁTIS: <b>'+dayStr(p.dlv||1)+'</b>'+((i%3)!==1?' no seu primeiro pedido':'')+'</div>';
+ h+=(p.dlv===0?'<div class="dlv">Entrega GRÁTIS no seu primeiro pedido</div>':'<div class="dlv">Entrega GRÁTIS: <b>'+dayStr(p.dlv)+'</b>'+((i%3)!==1?' no seu primeiro pedido':'')+'</div>');
  if(p.extra==='fast')h+='<div class="dlv" style="margin-top:4px">Ou entrega mais rápida: <b>Amanhã 07:00 - 10:59</b></div>';
- if(beforeXmas(p.dlv||1))h+='<div class="xmas">Chega antes do Natal</div>';
+ if(p.dlv&&beforeXmas(p.dlv))h+='<div class="xmas">Chega antes do Natal</div>';
+ if(p.extra==='stock1')h+='<div class="stk">Somente 1 em estoque.</div>';
  if(p.extra==='stock2')h+='<div class="stk">Somente 2 em estoque.</div>';
  if(p.extra==='stock3')h+='<div class="stk">Somente 3 em estoque.</div>';
- if(p.extra==='sw'){var c=SWC[i%3];h+='<div class="sw">'+c.map(function(x){return '<i style="background:'+x+'"></i>';}).join('')+'</div>';}
+ if(p.extra==='swp'){h+='<div class="sw"><i style="background:#f4b6c8"></i><i style="background:#b8d8f0"></i><i style="background:#c9e7c1"></i><i style="background:#f3e1a8"></i></div>';}
+ if(p.extra==='sw'){var c=SWC[i%2];h+='<div class="sw">'+c.map(function(x){return '<i style="background:'+x+'"></i>';}).join('')+'</div>';}
  h+='<div class="btn">Adicionar ao carrinho</div>';
  return h;
 }
@@ -430,19 +403,19 @@ function q4(items){return '<div class="q4">'+items.map(function(a){return '<div 
 function q4t(items){return '<div class="q4">'+items.map(function(a){return '<div class="tx"><div class="n">'+esc(a[0])+'</div><div class="pr">'+priceHTML(a[1])+'</div></div>';}).join('')+'</div>';}
 var ARROW='<svg width="14" height="24" viewBox="0 0 14 24"><path d="M2 2l10 10L2 22" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function card(t,body){return '<div class="card"><h3><span>'+t+'</span>'+ARROW+'</h3>'+body+'</div>';}
-function promo(t,imgs){return '<div class="promo"><div class="k">'+THEME+' Amazonas</div><div class="h">'+t+'</div><span class="pill">Frete GRÁTIS</span><span class="pill">Até 21x sem juros</span><div class="art">'+imgs.map(function(x,i){return '<img class="'+(i===0?'':'sm')+'" src="'+img(x)+'">';}).join('')+'</div></div>';}
-function dealStrip(t,list,dk){return '<div class="strip'+(dk?' dk':'')+'"><h2>'+t+' &rsaquo;</h2><div class="hs">'+list.map(function(a){return '<div class="dc"><div class="im"><img src="'+img(a[0])+'"></div><div class="n">'+esc(a[1])+'</div><div class="offr"><span class="r">'+a[2]+'% off</span><span class="o">Oferta</span></div><div class="pr">'+priceHTML(a[3])+'<s>'+money(Math.round(a[3]/(1-a[2]/100)/10)*10)+'</s></div></div>';}).join('')+'</div></div>';}
+function promo(t,ban,bg){return '<div class="promo" style="background:'+bg+'"><div class="k">'+THEME+' Amazonas</div><div class="h">'+t+'</div><span class="pill">Frete GRÁTIS Prime</span><span class="pill">Até 21x sem juros</span><img class="ban" src="'+img(ban)+'"></div>';}
+function dealStrip(t,list,dk){return '<div class="strip'+(dk?' dk':'')+'"><h2>'+t+' &rsaquo;</h2><div class="hs">'+list.map(function(a){return '<div class="dc"><div class="im"><img src="'+img(a[0])+'"></div><div class="n">'+esc(a[1])+'</div><div class="offr"><span class="r">'+a[2]+'% off</span><span class="o">'+(a[4]||'Oferta')+'</span></div><div class="pr">'+priceHTML(a[3])+'<s>'+money(a[5]||Math.round(a[3]/(1-a[2]/100)/10)*10)+'</s></div></div>';}).join('')+'</div></div>';}
 function buildHome(){
- var tiles=[['shopping_bags','Todas as ofertas'],['wrapped_gift','Até 60% off em '+THEME],['backpack','Antecipe a Volta às Aulas'],['sunglasses','Festival de Verão'],['books','15% off em Lançamentos de Livros'],['headphone','Eletrônicos em oferta'],['couch_and_lamp','Casa e Decoração'],['puzzle_piece','Brinquedos e Jogos']];
+ var tiles=[['tile_presentes','Veja tudo'],['tile_ceia','Tudo para ceia'],['tile_moda','Moda'],['tile_brinq','Brinquedos'],['tile_beleza','Beleza'],['tile_eletr','Eletrônicos']];
  var h='<div class="tiles">'+tiles.map(function(t){return '<div class="tile"><div class="b"><img src="'+img(t[0])+'"></div><div class="l">'+t[1]+'</div></div>';}).join('')+'</div>';
- h+='<div class="g2">'+promo('Ofertas em Itens para Bebês',['teddy_bear','baby_bottle','balloon'])+card('Mais amados até R$50',q4([['lotion_bottle','Kit Hidratante Corporal Erva-Doce'],['soap','Sabonete Líquido Glicerina 750ml'],['candle','Vela Aromática Lavanda'],['honey_pot','Mel Puro Silvestre 500g']]))+'</div>';
- h+='<div class="g2">'+card('Mais Amados em Cozinha até R$75',q4([['teapot','Bule de Porcelana com Infusor'],['kitchen_knife','Faca do Chef Inox 8"'],['cooking','Frigideira Antiaderente 24cm'],['hot_beverage','Jogo de Xícaras com Pires']]))+promo('Ofertas em Brinquedos',['game_die','kick_scooter','kite'])+'</div>';
- h+=dealStrip('Ofertas do '+(THEME==='Natal'?'Natal':'Dia'),[['mobile_phone','Smartphone 128GB Tela 6,5"',43,109900],['headphone','Fone Bluetooth Over-Ear',40,18990],['video_game','Controle Sem Fio Bluetooth',31,17990],['laptop','Notebook Ultrafino 14"',22,219900],['television','Smart TV 32" HD Wi-Fi',36,99900],['camera','Câmera Instantânea Retrô',29,44990],['watch','Smartwatch Esportivo',25,12999]]);
- h+='<div class="g2">'+card('Agora com frete GRÁTIS: Cozinha',q4t([['SYMEON Forma de Bolo Antiaderente',3490],['Decolab Kit 2 Tapetes de Cozinha',3790],['Utensílios de Cozinha Silicone 12 Peças',3990],['Batedeira Planetária 600W',34990]]))+card('Agora com frete GRÁTIS: Eletrônicos',q4t([['Adaptador de Tomada Universal',1399],['Rádio Comunicador Walkie Talkie',11576],['Smartwatch Fitness Tela AMOLED',44800],['Kit 4 Grip para Celular (2 Pares)',1900]]))+'</div>';
- h+='<div class="g2">'+card('Itens de Beleza +4 estrelas',q4([['lipstick','Batom Matte Longa Duração'],['lotion_bottle','Loção Corporal Hidratante'],['mirror','Espelho de Mesa com LED'],['sponge','Esponja de Maquiagem Kit 4']]))+promo('Ofertas em Moda',['dress','high-heeled_shoe','purse'])+'</div>';
- h+=dealStrip('Mais vendidos em Presentes',[['rose','Rosa Eterna na Redoma',20,7990],['crystal_ball','Luminária Bola de Cristal 3D',36,1900],['chocolate_bar','Kit Chocolates Gourmet',15,5490],['ring','Colar e Brincos Prata 925',5,8075],['books','Box Livros Clássicos',33,9990],['wine_glass','Taças de Cristal 4 un.',18,9990]],true);
- h+='<div class="g2">'+card('Casa e Decoração',q4([['couch_and_lamp','Luminária de Chão Moderna'],['bed','Jogo de Cama Queen 4 Peças'],['potted_plant','Kit Suculentas com Vaso'],['framed_picture','Quadro Decorativo Paisagem']]))+card('Esportes e Lazer',q4([['soccer_ball','Bola de Futebol Oficial'],['bicycle','Bicicleta Aro 26'],['skateboard','Skate Completo'],['diving_mask','Kit Mergulho Snorkel']]))+'</div>';
- h+='<div class="g2">'+promo('Ofertas em Eletrônicos',['laptop','headphone','mobile_phone'])+card('Viagem com estilo',q4([['luggage','Mala de Bordo Rígida'],['backpack','Mochila para Notebook'],['sunglasses','Óculos de Sol Polarizado'],['toothbrush','Kit Viagem Higiene']]))+'</div>';
+ h+='<div class="g2">'+promo('Ofertas em Itens para Bebês','banner_bebe','#016740')+card('Mais amados até R$50',q4([['elseve','L\'Oréal Paris Elseve Óleo Extraordinário'],['johnsons','Shampoo de Glicerina Johnson\'s Baby'],['argan','Argan Óleo Reparador Lola'],['densidade','Densidade Acidificante Lola']]))+'</div>';
+ h+='<div class="g2">'+card('Mais Amados em Cozinha até R$75',q4([['chaleira','Chaleira Elétrica Inox 1,8L'],['talheres','Faqueiro Tramontina Búzios 24 Peças'],['xicara','Xícara de Vidro Esmaltado'],['churrasco','Kit Churrasco Madeirado 8 Peças']]))+promo('Até 60% off para celebrar','banner_natal60','#0b4a42')+'</div>';
+ h+=dealStrip('Ofertas do '+(THEME==='Natal'?'Natal':'Dia'),[['iphone16e','Apple iPhone 16e de 128 GB',43,329900,0,579900],['echo','Echo Dot Smart Speaker com Alexa',40,38900,0,64900],['switch','Bundle Nintendo Switch OLED',31,184990,'Oferta Exclusiva Prime',269990],['controle','Controle sem fio DualSense',22,38868,0,49990],['iphone15','Apple iPhone 15 (128 GB)',36,379900,0,599900],['nintendo2','Bundle Nintendo Switch 2',16,399990,'Oferta Exclusiva Prime',479990]]);
+ h+='<div class="g2">'+card('Agora com frete GRÁTIS Prime: Cozinha',q4t([['SYMEON Forma de Bolo Antiaderente',3490],['Decolab Kit 2 Tapetes de Cozinha',3790],['Utensílios Cozinha Silicone 12 Peças',3990],['BLACK+DECKER Batedeira 600W',34990]]))+card('Agora com frete GRÁTIS Prime: Eletrônicos',q4t([['Adaptador de Tomada Universal',1399],['Radio Comunicador Walkie Talkie',11576],['Smartwatch, HUAWEI Watch Fit',44800],['Kit 4 Grip (2 Pares) para Celular',1900]]))+'</div>';
+ h+='<div class="g2">'+card('Itens de Beleza +4 estrelas',q4([['kitbanho','Kit Banho Diário Chá Branco'],['cesta_lav','Kit Presente Lavanda'],['necessaire_rosa','Kit 2 Nécessaires Listradas'],['colar','Conjunto Ponto de Luz Prata 925']]))+promo('Lembrancinhas até R$ 50','banner_lembr','#a2176a')+'</div>';
+ h+=dealStrip('Mais vendidos em Presentes',[['rosa_led','Rosa Encantada na Redoma',15,10990],['bolacristal','Luminária Bola de Cristal 3D',36,1900,0,2990],['ferrero','Ferrero Collection 16 un.',13,5499,0,6290],['projetor','Projetor Aurora Galáxia',21,14999,0,18990],['astronauta','Projetor Astronauta',25,3899],['diario','Diário de Couro Vintage',5,7505,0,7900],['karaoke','Caixa de Som Karaokê',20,3999]],true);
+ h+='<div class="g2">'+card('Casa e Decoração',q4([['luminaria','Luminária de Mesa LED Touch'],['lampada','Lâmpada Líquida 25 cm'],['quadro','Quadro Player de Música'],['barraluz','Barra de Luz para Monitor']]))+card('Para relaxar',q4([['massageador','Massageador de Pescoço Shiatsu'],['almofada','Almofada Massageadora Cervical'],['pistola','Pistola de Massagem'],['cesta_mind','Kit Presente Happy Mind']]))+'</div>';
+ h+='<div class="g2">'+card('Presentes para ela',q4([['rosa_anjo','Rosa Preservada Anjo'],['cesta_rosa','Cesta de Presente 15 Peças'],['bolsa','Kit Bolsa + Necessaire'],['rosa_led2','Rosa Eterna Borboleta']]))+card('Tecnologia em oferta',q4([['webcam','EMEET Piko Webcam 4K'],['echo','Echo Dot 5ª geração'],['vr','Óculos VR para Crianças'],['blocos','Blocos Magnéticos 150 Peças']]))+'</div>';
  h+='<div class="foot"><div class="top">Voltar ao início</div><div class="cols"><div>Conheça-nos<br>Sobre a Amazonas<br>Carreiras</div><div>Ganhe Dinheiro<br>Venda na Amazonas<br>Seja um Afiliado</div><div>Ajuda<br>Sua conta<br>Frete e entrega</div></div><div class="cp">© 1996-'+now.getFullYear()+' Amazonas.com, Inc. ou suas afiliadas</div></div>';
  $('vhome').innerHTML=h;
 }
@@ -451,8 +424,8 @@ function buildHome(){
 var resCount=0,order=[],curQuery='';
 function shuffle(a,seed){var r=seed||7;for(var i=a.length-1;i>0;i--){r=(r*9301+49297)%233280;var j=Math.floor(r/233280*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function nextProd(){var k=resCount++;var cyc=Math.floor(k/P.length);if(k%P.length===0){order=shuffle(P.map(function(_,i){return i;}),cyc*31+(cyc?11:0)+3);if(cyc===0){order=P.map(function(_,i){return i;});}}var o=obj(P[order[k%P.length]]);if(cyc>0){o.price=Math.max(990,Math.round(o.price*(0.9+((k*37)%20)/100)/10)*10-1);o.rev=Math.round(o.rev*(0.7+((k*13)%60)/100));o.spon=((k*7)%3)===0;}return o;}
-function brandBlock(){return '<div class="brand"><div class="lg">Doce Mimo</div><div class="bn"><b>Chocolates DOCE MIMO</b><div>Patrocinado &#9432; &nbsp;| <a>Comprar Doce Mimo &rsaquo;</a></div></div></div><div class="bcards">'+
- [['chocolate_bar','Chocolate Doce Mimo Gourmet Selection 284G',5,3,19990],['cookie','Biscoitos Finos Doce Mimo Língua de Gato 150G',4.4,5,10018],['wrapped_gift','Caixa Presente Doce Mimo Coleção Especial 400G',4.7,18,24990]].map(function(a){return '<div class="bc"><div class="im"><img src="'+img(a[0])+'"></div><div class="tx"><div>'+a[1]+'</div><div class="rat" style="margin-top:6px">'+rateStr(a[2]).replace(',0','')+'&nbsp;'+stars(a[2])+'('+a[3]+')</div><div class="price" style="font-size:24px">'+priceHTML(a[4])+'</div></div></div>';}).join('')+'</div>';}
+function brandBlock(){return '<div class="brand"><div class="lg">Kopenhagen</div><div class="bn"><b>Chocolates KOPENHAGEN</b><div>Patrocinado &#9432; &nbsp;| <a>Comprar Kopenhagen &rsaquo;</a></div></div></div><div class="bcards">'+
+ [['kop_gourmet','Chocolate Kopenhagen Gourmet Selection 284G',5,3,19990,'R$0,70'],['kop_lingua','Chocolate Kopenhagen Mix Língua de Gato',4.4,5,10018,'R$0,60'],['kop_soul','Chocolate Kopenhagen Tablete ao Leite Soul Good 90G',4.3,24,3890,'R$0,43'],['kop_pistache','Chocolate Kopenhagen Branco com Pistache 90G',4.6,31,3890,'R$0,43']].map(function(a){return '<div class="bc"><div class="im"><img src="'+img(a[0])+'"></div><div class="tx"><div>'+a[1]+'</div><div class="rat" style="margin-top:6px">'+(a[2]===5?'5':rateStr(a[2]))+'&nbsp;'+stars(a[2])+'('+a[3]+')</div><div class="price" style="font-size:24px">'+priceHTML(a[4])+'</div><div style="font-size:14px;margin-top:4px">('+a[5]+' / grama(s))</div></div></div>';}).join('')+'</div>';}
 function chipsHTML(){
  return '<div class="chipwrap"><div class="chiprow chips"><div class="chip ic"><svg width="30" height="22" viewBox="0 0 30 22"><path d="M3 6h24M3 16h24" stroke="#111" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="6" r="3.3" fill="#fff" stroke="#111" stroke-width="2.4"/><circle cx="10" cy="16" r="3.3" fill="#fff" stroke="#111" stroke-width="2.4"/></svg></div><div class="chip">Mais comprados</div><div class="chip">'+stars(4)+'&nbsp;e acima</div><div class="chip">Ofertas do Dia</div><div class="chip">Todos os descontos</div><div class="chip">Gaste menos</div><div class="chip">Novidades</div></div>'+
  '<div class="chiprow chips"><div class="prime">&#10003;prime <span class="tog"></span></div><div class="chip">Opções de entrega &#8964;</div><div class="chip">Marcas &#8964;</div><div class="chip">Condição &#8964;</div><div class="chip">Disponibilidade &#8964;</div><div class="chip">Programe e Poupe &#8964;</div><div class="chip">Ver mais &#8964;</div></div></div>';
@@ -486,7 +459,7 @@ function buildResults(query){
 function buildProduct(){
  var f=forced(),pct=f.old?Math.round((1-f.price/f.old)*100):0;
  var photos=C.photos.length?C.photos:[null];
- var slides=photos.map(function(ph){return '<div class="sl">'+(ph?'<img class="ph" src="'+ph+'">':'<img src="'+img('teddy_bear')+'" style="width:62%">')+'</div>';}).join('');
+ var slides=photos.map(function(ph){return '<div class="sl">'+(ph?'<img class="ph" src="'+ph+'">':'<img src="'+img('teddy_bear.png')+'" style="width:62%">')+'</div>';}).join('');
  var dots=photos.length>1?photos.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>';}).join(''):'<i class="on"></i><i></i><i></i><i></i><i></i>';
  var n=f.price>=20000?Math.min(10,Math.floor(f.price/2500)):(f.price>=7000?2:0);
  var h='<div class="pvtop"><a>Visite a loja '+esc(C.brand)+'</a><span class="rat"><span class="v">'+rateStr(f.rate)+'</span>'+stars(f.rate)+'<span style="color:#2162a1">'+fmtInt(f.rev)+'</span></span></div>';
@@ -567,25 +540,32 @@ function prodAt(x,y){
 }
 function applyForce(p){
  if(!p||p===forcedEl)return;
+ if(forcedEl){var rr=forcedEl.getBoundingClientRect();if(rr.bottom>60&&rr.top<window.innerHeight-50)return;}
  if(forcedEl&&forcedOrig!=null){var r=forcedEl.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight){forcedEl.innerHTML=forcedOrig;forcedEl.removeAttribute('data-f');}}
  forcedOrig=p.innerHTML;forcedEl=p;p.setAttribute('data-f','1');
  p.style.minHeight=p.offsetHeight+'px';p.innerHTML=rowHTML(forced(),p._i||0);
  forcedDone=true;
 }
+var tStartX=0,tStartT=0,tCount=0;
 document.addEventListener('touchstart',function(e){
- if(view!=='res'||e.touches.length!==1||$('cfg').className==='on')return;
- touchMoved=false;tStartY=e.touches[0].clientY;
- if(autoT){clearTimeout(autoT);autoT=null;}
- if(Date.now()-lastScroll<220){ // estava rolando → o dedo parou a rolagem
-  var t=e.touches[0];applyForce(prodAt(t.clientX,t.clientY));
-  if(C.auto){autoT=setTimeout(function(){autoT=null;if(view==='res')openProduct();},(parseFloat(C.autoS)||1.5)*1000);}
- }
+ tCount=e.touches.length;
+ if(view!=='res'||e.touches.length!==1||$('cfg').className==='on'||suggOn)return;
+ var t=e.touches[0];touchMoved=false;tStartY=t.clientY;tStartX=t.clientX;tStartT=Date.now();
+ if(Date.now()-lastScroll<220){applyForce(prodAt(t.clientX,t.clientY));} // dedo parou a rolagem: troca na hora, debaixo do dedo
 },{passive:true});
-document.addEventListener('touchmove',function(e){if(e.touches.length===1&&Math.abs(e.touches[0].clientY-tStartY)>12){touchMoved=true;if(autoT){clearTimeout(autoT);autoT=null;}}},{passive:true});
-$('vres').addEventListener('click',function(e){
- var p=e.target.closest('.prod');if(!p)return;
- if(!p.getAttribute('data-f')&&!forcedDone){forcedOrig=p.innerHTML;forcedEl=p;p.setAttribute('data-f','1');forcedDone=true;setTimeout(function(){p.innerHTML=rowHTML(forced(),p._i||0);},350);}
+document.addEventListener('touchmove',function(e){if(e.touches.length===1&&(Math.abs(e.touches[0].clientY-tStartY)>10||Math.abs(e.touches[0].clientX-tStartX)>10))touchMoved=true;},{passive:true});
+// toque em QUALQUER lugar da tela de resultados (sem arrastar) → abre o produto forçado
+document.addEventListener('touchend',function(e){
+ if(view!=='res'||tCount!==1||touchMoved||$('cfg').className==='on'||suggOn)return;
+ var t=e.changedTouches[0],el=document.elementFromPoint(t.clientX,t.clientY);
+ if(!el||el.closest('#hdr')||el.closest('#tab'))return;
+ if(Date.now()-tStartT>900)return;
+ e.preventDefault();
+ applyForce(prodAt(t.clientX,t.clientY));
  openProduct();
+},{passive:false});
+$('vres').addEventListener('click',function(e){ // computador / reserva
+ if(view!=='res')return;applyForce(prodAt(e.clientX,e.clientY));openProduct();
 });
 
 /* ---------- ajustes (dois dedos para baixo) ---------- */
@@ -605,7 +585,7 @@ function openCfg(){
  tmpPhotos=C.photos.slice();thumbs();
  $('cTitle').value=C.title;$('cBrand').value=C.brand;$('cPrice').value=money(C.price).replace('R$ ','');$('cOld').value=C.old?money(C.old).replace('R$ ',''):'';
  $('cRate').value=String(C.rate).replace('.',',');$('cRev').value=C.rev;$('cBought').value=C.bought;$('cBadge').value=C.badge||'';$('cSpon').checked=!!C.spon;
- $('cBul').value=C.bullets;$('cAuto').checked=!!C.auto;$('cAutoS').value=C.autoS;
+ $('cBul').value=C.bullets;
  $('cfg').className='on';$('cfg').scrollTop=0;
 }
 function closeCfg(){$('cfg').className='';var a=document.activeElement;if(a&&a.blur)a.blur();}
@@ -619,7 +599,7 @@ $('cSave').addEventListener('click',function(){
  C.photos=tmpPhotos.slice();C.title=$('cTitle').value.trim()||DEF.title;C.brand=$('cBrand').value.trim()||DEF.brand;
  C.price=parseMoney($('cPrice').value)||DEF.price;C.old=parseMoney($('cOld').value);if(C.old&&C.old<=C.price)C.old=0;
  C.rate=Math.max(1,Math.min(5,parseFloat(String($('cRate').value).replace(',','.'))||4.8));C.rev=parseInt(String($('cRev').value).replace(/\D/g,''),10)||0;
- C.bought=$('cBought').value;C.badge=$('cBadge').value;C.spon=$('cSpon').checked;C.bullets=$('cBul').value;C.auto=$('cAuto').checked;C.autoS=$('cAutoS').value;
+ C.bought=$('cBought').value;C.badge=$('cBadge').value;C.spon=$('cSpon').checked;C.bullets=$('cBul').value;
  saveCfg();closeCfg();
  if(forcedEl&&view==='res'){forcedEl.innerHTML=rowHTML(forced(),forcedEl._i||0);}
  if(view==='prod')buildProduct();
