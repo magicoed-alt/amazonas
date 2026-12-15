@@ -289,13 +289,14 @@ a{color:inherit;text-decoration:none}
 
  <button class="b pri" id="cSave">Salvar e fechar</button>
  <button class="b" id="cReset">Voltar ao início (reiniciar a mágica)</button>
+ <button class="b" id="cUpd">Buscar atualização do app</button>
  <button class="b" id="cDefault">Restaurar produto padrão (urso)</button>
 </div></div>
 
 <script>
 (function(){
 'use strict';
-var VERSION='v1.2';
+var VERSION='v1.3';
 
 /* ---------- utilidades ---------- */
 function $(id){return document.getElementById(id);}
@@ -655,11 +656,22 @@ $('cSave').addEventListener('click',function(){
 });
 $('cReset').addEventListener('click',function(){closeCfg();closeViewer();cart=0;$('cartn').textContent='0';goHome(true);});
 $('cDefault').addEventListener('click',function(){if(!confirm('Voltar ao produto padrão (urso)? As fotos escolhidas serão apagadas.'))return;var keep=C.realFirst;C=JSON.parse(JSON.stringify(DEF));C.realFirst=keep;saveCfg();openCfg();});
+$('cUpd').addEventListener('click',function(){forceUpdate();});
 $('cfg').addEventListener('click',function(e){if(e.target.id==='cfg')closeCfg();});
 
 /* ---------- início ---------- */
 buildHome();
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+if('serviceWorker' in navigator){
+ var hadCtl=!!navigator.serviceWorker.controller,reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl&&!reloaded&&view==='home'&&!$('cfg').className){reloaded=true;location.reload();}});
+ window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update();});}).catch(function(){});});
+}
+function forceUpdate(){
+ toast('Atualizando…');
+ var p1=('caches' in window)?caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('amazonas')===0;}).map(function(x){return caches.delete(x);}));}):Promise.resolve();
+ var p2=('serviceWorker' in navigator)?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.scope.indexOf('/amazonas/')>=0?r.unregister():null;}));}):Promise.resolve();
+ Promise.all([p1,p2]).then(function(){location.replace(location.pathname+'?v='+Date.now());},function(){location.reload();});
+}
 window.__amz={openCfg:openCfg,doSearch:doSearch,applyForce:applyForce,prodAt:prodAt,openProduct:openProduct,fire:function(x,y){fired=false;fire(x,y);},openViewer:openViewer,dropBear:dropBear};
 })();
 </script>
