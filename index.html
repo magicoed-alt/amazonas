@@ -300,7 +300,7 @@ a{color:inherit;text-decoration:none}
 <script>
 (function(){
 'use strict';
-var VERSION='v1.4';
+var VERSION='v1.5';
 
 /* ---------- utilidades ---------- */
 function $(id){return document.getElementById(id);}
@@ -596,7 +596,7 @@ function applyForce(p){
 /* rolagem própria da busca: 1 toque sempre funciona, rolagem rápida e borrada */
 var sy=0,vel=0,minV=0,raf=0,lastT=0,blurLv=0,realLeft=0,fired=false;
 var BOOST=2.4,FR=0.990,MINV=2.6,VMAX=14;
-var drag=false,moved=false,y0=0,x0=0,sy0=0,samples=[],touchT=0,nT=0;
+var caught=false,drag=false,moved=false,y0=0,x0=0,sy0=0,samples=[],touchT=0,nT=0;
 function setY(y){var R=$('rin');if(!R)return;var max=Math.max(0,R.offsetHeight-$('vres').clientHeight);if(y<0){y=0;if(vel<0)vel=0;}if(y>max)y=max;sy=y;R.style.webkitTransform=R.style.transform='translate3d(0,'+(-y)+'px,0)';if(max-y<3000)addRows(10);}
 function setBlur(v){var a=Math.abs(v),lv=a>1.6?3:(a>0.9?2:(a>0.45?1:0));if(lv!==blurLv){blurLv=lv;$('vres').className='view on'+(lv?' b'+lv:'');}}
 function stopScroll(){vel=0;minV=0;if(raf){cancelAnimationFrame(raf);raf=0;}setBlur(0);}
@@ -620,24 +620,25 @@ VR.addEventListener('touchstart',function(e){
  nT=e.touches.length;if(nT!==1||view!=='res'||$('cfg').className==='on')return;
  e.preventDefault();
  var t=e.touches[0];fired=false;
- var wasMoving=Math.abs(vel)>0.12;
- stopScroll();
- if(wasMoving){fire(t.clientX,t.clientY);return;} // tocou com a lista andando: 1 toque já escolhe
+ var keepBlur=blurLv;
+ vel=0;minV=0;if(raf){cancelAnimationFrame(raf);raf=0;} // segura a lista, mas mantém o borrão até soltar o dedo
+ caught=keepBlur>0;
  drag=true;moved=false;x0=t.clientX;y0=t.clientY;sy0=sy;touchT=Date.now();samples=[[touchT,y0]];
 },{passive:false});
 VR.addEventListener('touchmove',function(e){
  if(e.touches.length!==1||!drag)return;e.preventDefault();
- var t=e.touches[0],dy=t.clientY-y0;if(Math.abs(dy)>8||Math.abs(t.clientX-x0)>8)moved=true;
+ var t=e.touches[0],dy=t.clientY-y0;if(Math.abs(dy)>12||Math.abs(t.clientX-x0)>12){if(!moved){moved=true;}}
  if(moved){setY(sy0-dy);var n=Date.now();samples.push([n,t.clientY]);while(samples.length>2&&n-samples[0][0]>90)samples.shift();}
 },{passive:false});
 VR.addEventListener('touchend',function(e){
  if(fired){e.preventDefault();fired=false;drag=false;return;}
  if(!drag)return;drag=false;e.preventDefault();
  var t=e.changedTouches[0];
- if(!moved){if(Date.now()-touchT<900)fire(t.clientX,t.clientY);return;}
+ if(!moved){if(caught||Date.now()-touchT<900){caught=false;fire(t.clientX,t.clientY);}else setBlur(0);return;} // toque (sem arrastar) = escolha
+ caught=false;
  var n=Date.now(),a=samples[0],dt=Math.max(1,n-a[0]),v=-(t.clientY-a[1])/dt; // px/ms
  if(n-samples[samples.length-1][0]>120)v=0; // segurou parado antes de soltar
- if(Math.abs(v)>0.1)fling(v*BOOST);
+ if(Math.abs(v)>0.1)fling(v*BOOST);else setBlur(0);
 },{passive:false});
 VR.addEventListener('touchcancel',function(){drag=false;},{passive:true});
 VR.addEventListener('wheel',function(e){e.preventDefault();stopScroll();setY(sy+e.deltaY);},{passive:false});
