@@ -189,6 +189,13 @@ a{color:inherit;text-decoration:none}
 .about h2{font-size:22px;margin:0 0 10px}
 .about ul{margin:0;padding-left:20px;font-size:15px;line-height:22px}
 .about li{margin-bottom:6px}
+#vw{position:fixed;left:0;top:0;right:0;bottom:0;background:#fff;z-index:400;display:none;touch-action:none}
+#vw.on{display:block}
+#vwx{position:absolute;left:14px;top:calc(env(safe-area-inset-top) + 12px);width:44px;height:44px;display:flex;align-items:center;justify-content:center;z-index:3}
+#vwbox{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 70px);bottom:calc(env(safe-area-inset-bottom) + 70px);display:flex;align-items:center;justify-content:center}
+#vwimg{width:72%;max-height:78%;object-fit:contain;mix-blend-mode:multiply;will-change:transform}
+#vwimg.ph{width:auto;max-width:96%;max-height:100%}
+#vwdots{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 24px)}
 #toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:14px 22px;border-radius:10px;font-size:16px;z-index:300;display:none}
 
 /* ===== ajustes ===== */
@@ -240,6 +247,7 @@ a{color:inherit;text-decoration:none}
  <div id="tmenu"><span class="ind"></span><svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 8h20M5 15h20M5 22h20" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 </div>
 
+<div id="vw"><div id="vwx"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M5 5l16 16M21 5 5 21" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg></div><div id="vwbox"><img id="vwimg" alt=""></div><div class="dots" id="vwdots"></div></div>
 <div id="toast"></div>
 
 <div id="cfg"><div class="box">
@@ -275,7 +283,8 @@ a{color:inherit;text-decoration:none}
 
  <div class="sec">
   <h4>Como a mágica funciona</h4>
-  <div class="hint">Na busca, o espectador rola a tela à vontade. Quando ele tocar em qualquer lugar da tela (rolando ou parada), abre a página do produto forçado. Na lista, o produto forçado fica exatamente onde ele tocou. Arrastar não dispara; só um toque.</div>
+  <div class="chk"><input type="checkbox" id="cReal"> 1º toque na busca abre um produto qualquer (o urso vem no 2º toque)</div>
+  <div class="hint">Você rola e toca: abre o produto que estava debaixo do dedo. Volte, o espectador rola e toca uma vez em qualquer lugar (rolando ou parada): abre o urso, que fica na lista exatamente onde ele tocou. Na página do urso, toque na foto para abrir em tela cheia; dois toques na foto e ele sai da tela por baixo. Arrastar não dispara; só um toque. Para repetir, faça uma nova busca ou use “Voltar ao início”.</div>
  </div>
 
  <button class="b pri" id="cSave">Salvar e fechar</button>
@@ -286,7 +295,7 @@ a{color:inherit;text-decoration:none}
 <script>
 (function(){
 'use strict';
-var VERSION='v1.1';
+var VERSION='v1.2';
 
 /* ---------- utilidades ---------- */
 function $(id){return document.getElementById(id);}
@@ -359,7 +368,7 @@ var DEF={
  title:'Urso de Pelúcia Gigante 65 cm Macio e Antialérgico, Ursinho Teddy Abraçável para Presente de Namorada, Filhos e Datas Especiais',
  brand:'Pelúcias Encanto',price:17990,old:21990,rate:4.8,rev:2341,bought:'1 mil',badge:'best',spon:false,
  bullets:'TAMANHO GIGANTE: 65 cm de altura, perfeito para abraçar e decorar o quarto\nSUPER MACIO: pelúcia premium antialérgica, com enchimento de fibra siliconada que não deforma\nPRESENTE PERFEITO: ideal para aniversários, Natal, Dia dos Namorados e datas especiais\nACABAMENTO REFORÇADO: costuras duplas e olhos bordados, seguro para todas as idades\nFÁCIL DE LIMPAR: pode ser lavado à mão com sabão neutro',
- photos:[],auto:false,autoS:'1.5',total:'mais de 100.000'
+ photos:[],realFirst:true
 };
 var C={};
 function loadCfg(){var s={};try{s=JSON.parse(localStorage.getItem('amz_cfg')||'{}')||{};}catch(e){}C={};for(var k in DEF)C[k]=(s[k]!==undefined?s[k]:DEF[k]);}
@@ -448,41 +457,74 @@ function addRows(n){
  }
  wrap.appendChild(frag);
 }
-function mk(p,i){var e=document.createElement('div');e.className='prod';e.innerHTML=rowHTML(p,i);e._i=i;return e;}
+function mk(p,i){var e=document.createElement('div');e.className='prod';e.innerHTML=rowHTML(p,i);e._i=i;e._p=p;return e;}
 function buildResults(query){
- curQuery=query;resCount=0;forcedEl=null;forcedOrig=null;forcedDone=false;
+ curQuery=query;resCount=0;forcedEl=null;forcedOrig=null;forcedDone=false;realLeft=C.realFirst?1:0;
  $('vres').innerHTML=chipsHTML()+brandBlock()+'<div class="sep"></div><div class="note">Consulte as páginas dos produtos para ver outras opções de compra.</div><div id="rlist"></div><div class="more">Carregando mais resultados…</div>';
  addRows(14);
 }
 
 /* ---------- PRODUTO ---------- */
-function buildProduct(){
- var f=forced(),pct=f.old?Math.round((1-f.price/f.old)*100):0;
- var photos=C.photos.length?C.photos:[null];
+var curProd=null;
+function shopOf(t){var w=t.replace(/[^A-Za-zÀ-ÿ0-9 ]/g,' ').split(/\s+/).filter(function(x){return x.length>2;});return w.length?(w[0].charAt(0).toUpperCase()+w[0].slice(1).toLowerCase())+' Store':'Loja Oficial';}
+function buildProduct(f){
+ curProd=f;var isF=!!f.forced,pct=f.old?Math.round((1-f.price/f.old)*100):0;
+ var photos=isF?(C.photos.length?C.photos:[null]):[img(f.img)];
+ var brand=isF?C.brand:shopOf(f.title);
  var slides=photos.map(function(ph){return '<div class="sl">'+(ph?'<img class="ph" src="'+ph+'">':'<img src="'+img('teddy_bear.png')+'" style="width:62%">')+'</div>';}).join('');
  var dots=photos.length>1?photos.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>';}).join(''):'<i class="on"></i><i></i><i></i><i></i><i></i>';
  var n=f.price>=20000?Math.min(10,Math.floor(f.price/2500)):(f.price>=7000?2:0);
- var h='<div class="pvtop"><a>Visite a loja '+esc(C.brand)+'</a><span class="rat"><span class="v">'+rateStr(f.rate)+'</span>'+stars(f.rate)+'<span style="color:#2162a1">'+fmtInt(f.rev)+'</span></span></div>';
+ var h='<div class="pvtop"><a>Visite a loja '+esc(brand)+'</a><span class="rat"><span class="v">'+rateStr(f.rate)+'</span>'+stars(f.rate)+'<span style="color:#2162a1">'+fmtInt(f.rev)+'</span></span></div>';
  h+='<div class="pvt">'+esc(f.title)+'</div>';
  h+='<div class="pvimg" id="pvimg"><div class="track" id="pvtrack">'+slides+'</div>'+badgeHTML(f.badge==='deal'?null:f.badge)+'</div><div class="dots" id="pvdots">'+dots+'</div>';
  if(f.bought)h+='<div class="sm" style="color:#0f1111">Mais de '+esc(f.bought)+' compras no mês passado</div>';
- if(f.badge==='deal')h+='<div class="dealb">Oferta</div>';
+ if(f.badge==='deal'||f.extra==='deal')h+='<div class="dealb">Oferta</div>';
  h+='<div class="pvprice">'+(pct>0?'<span class="pct">-'+pct+'%</span>':'')+priceHTML(f.price)+'</div>';
  if(f.old)h+='<div class="sm">De: <s>'+money(f.old)+'</s></div>';
  if(n>=2)h+='<div class="sm">à vista no Pix ou em até '+n+'x de '+money(Math.round(f.price*1.05/n))+' sem juros</div>';
- h+='<div class="inst">Entrega GRÁTIS: <b>'+dayStr(1)+'</b> Peça dentro de <span style="color:#007600">3 hrs 12 mins</span></div>';
+ h+='<div class="inst">Entrega GRÁTIS: <b>'+dayStr(f.dlv||1)+'</b> Peça dentro de <span style="color:#007600">3 hrs 12 mins</span></div>';
  h+='<div class="sm" style="color:#2162a1">&#128205; Enviar para São Paulo 01310</div>';
  h+='<div class="instock">Em estoque</div><div class="qty">Quantidade: 1 &#8964;</div>';
  h+='<div class="btn" id="addcart">Adicionar ao carrinho</div><div class="btn or">Comprar agora</div>';
- h+='<div class="sold"><span>Enviado por</span>Amazonas.com.br<br><span>Vendido por</span><a style="color:#2162a1">'+esc(C.brand)+'</a><br><span>Devolução</span><a style="color:#2162a1">Devolução grátis em até 30 dias</a></div>';
- var bl=String(C.bullets||'').split('\n').filter(function(x){return x.trim();});
+ h+='<div class="sold"><span>Enviado por</span>Amazonas.com.br<br><span>Vendido por</span><a style="color:#2162a1">'+esc(brand)+'</a><br><span>Devolução</span><a style="color:#2162a1">Devolução grátis em até 30 dias</a></div>';
+ var bl=isF?String(C.bullets||'').split('\n').filter(function(x){return x.trim();}):['PRODUTO ORIGINAL: '+f.title.split(/[,|–-]/)[0].trim(),'PRESENTE PERFEITO: ideal para aniversários, Natal, amigo secreto e datas especiais','ENTREGA RÁPIDA: enviado e entregue pela Amazonas, com rastreamento','GARANTIA: 90 dias contra defeitos de fabricação e devolução grátis em até 30 dias'];
  if(bl.length)h+='<div class="about"><h2>Sobre este item</h2><ul>'+bl.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
  h+='<div style="height:30px"></div>';
  $('vprod').innerHTML=h;
  $('addcart').addEventListener('click',function(){cart++;$('cartn').textContent=cart;toast('Adicionado ao carrinho');});
- // deslizar fotos
- if(photos.length>1){var idx=0,sx=0,tr=$('pvtrack');$('pvimg').addEventListener('touchstart',function(e){if(e.touches.length===1)sx=e.touches[0].clientX;},{passive:true});$('pvimg').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){idx=Math.max(0,Math.min(photos.length-1,idx+(dx<0?1:-1)));tr.style.transform='translateX('+(-100*idx)+'%)';var ds=$('pvdots').children;for(var i=0;i<ds.length;i++)ds[i].className=i===idx?'on':'';}});}
+ var idx=0,sx=0,sy=0,tr=$('pvtrack'),mv=false;
+ $('pvimg').addEventListener('touchstart',function(e){if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;mv=false;}},{passive:true});
+ $('pvimg').addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(photos.length>1&&Math.abs(dx)>40){idx=Math.max(0,Math.min(photos.length-1,idx+(dx<0?1:-1)));tr.style.transform='translateX('+(-100*idx)+'%)';var ds=$('pvdots').children;for(var i=0;i<ds.length;i++)ds[i].className=i===idx?'on':'';return;}
+  if(Math.abs(dx)<12&&Math.abs(dy)<12&&Date.now()-prodOpenT>500){e.preventDefault();openViewer(photos[idx],photos.length);}
+ });
+ $('pvimg').addEventListener('click',function(){if(Date.now()-prodOpenT>500&&!$('vw').className)openViewer(photos[idx],photos.length);});
 }
+
+/* ---------- foto em tela cheia + saída por baixo ---------- */
+var vwDropped=false,vwLast=0,vwLX=0,vwLY=0;
+function openViewer(ph,n){
+ var im=$('vwimg');im.className=ph?'ph':'';im.src=ph||img('teddy_bear.png');
+ im.style.transition='none';im.style.webkitTransition='none';im.style.transform='none';im.style.webkitTransform='none';
+ $('vwdots').innerHTML=(n>1?new Array(n+1).join('<i></i>'):'<i></i><i></i><i></i><i></i><i></i>').replace('<i>','<i class="on">');
+ vwDropped=false;$('vw').className='on';
+}
+function closeViewer(){$('vw').className='';}
+function dropBear(){
+ if(vwDropped)return;vwDropped=true;var im=$('vwimg'),r=im.getBoundingClientRect(),dy=window.innerHeight-r.top+40;
+ im.offsetWidth; // força o layout antes da animação
+ var tr='transform 1.05s cubic-bezier(.55,0,.85,.35)';im.style.transition=tr;im.style.webkitTransition='-webkit-'+tr;
+ im.style.transform='translateY('+dy+'px)';im.style.webkitTransform='translateY('+dy+'px)';
+}
+$('vw').addEventListener('touchend',function(e){
+ if(e.target.closest('#vwx'))return;
+ e.preventDefault();var t=e.changedTouches[0],now=Date.now();
+ if(now-vwLast<380&&Math.abs(t.clientX-vwLX)<70&&Math.abs(t.clientY-vwLY)<70){vwLast=0;dropBear();}
+ else{vwLast=now;vwLX=t.clientX;vwLY=t.clientY;}
+},{passive:false});
+$('vw').addEventListener('dblclick',function(e){if(!e.target.closest('#vwx'))dropBear();});
+$('vwx').addEventListener('click',closeViewer);
+$('vwx').addEventListener('touchend',function(e){e.preventDefault();closeViewer();},{passive:false});
 
 /* ---------- navegação ---------- */
 var view='home',cart=0,homeY=0,resY=0;
@@ -495,7 +537,8 @@ function show(v){
 }
 function goHome(reset){closeSugg();$('q').value='';show('home');window.scrollTo(0,reset?0:homeY);}
 function doSearch(t){t=(t||'').trim();if(!t)return;$('q').value=t;$('q').blur();closeSugg();buildResults(t);show('res');window.scrollTo(0,0);}
-function openProduct(){buildProduct();show('prod');window.scrollTo(0,0);if(autoT){clearTimeout(autoT);autoT=null;}}
+var prodOpenT=0;
+function openProduct(p){prodOpenT=Date.now();buildProduct(p||forced());show('prod');window.scrollTo(0,0);}
 
 /* ---------- sugestões ---------- */
 var SUG=['presentes para mulher','presentes','presentes para homem','presentes femininos','presentes femininos criativos','presentes de natal para homens','presentes para mulher amiga','presentes masculinos criativos adulto','presente masculino','presentes para bebe','presente para namorada','presente para namorado','presente criativo','presente mãe','pelúcia','pelúcia gigante','urso de pelúcia','urso de pelúcia grande','caneca personalizada','chocolate','perfume feminino','perfume masculino','fone de ouvido bluetooth','smartwatch','livros','lego','kindle','air fryer','iphone','echo dot'];
@@ -540,32 +583,37 @@ function prodAt(x,y){
 }
 function applyForce(p){
  if(!p||p===forcedEl)return;
- if(forcedEl){var rr=forcedEl.getBoundingClientRect();if(rr.bottom>60&&rr.top<window.innerHeight-50)return;}
  if(forcedEl&&forcedOrig!=null){var r=forcedEl.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight){forcedEl.innerHTML=forcedOrig;forcedEl.removeAttribute('data-f');}}
  forcedOrig=p.innerHTML;forcedEl=p;p.setAttribute('data-f','1');
  p.style.minHeight=p.offsetHeight+'px';p.innerHTML=rowHTML(forced(),p._i||0);
  forcedDone=true;
 }
-var tStartX=0,tStartT=0,tCount=0;
+var tStartX=0,tStartT=0,tCount=0,holdT=null,fired=false,realLeft=0;
+function fire(x,y){
+ if(fired)return;fired=true;if(holdT){clearTimeout(holdT);holdT=null;}
+ var el=prodAt(x,y);
+ if(realLeft>0&&el&&el._p&&!el.getAttribute('data-f')){realLeft--;openProduct(el._p);return;} // 1º toque (seu): produto de verdade
+ applyForce(el);openProduct(forced()); // 2º toque (espectador): urso
+}
 document.addEventListener('touchstart',function(e){
- tCount=e.touches.length;
+ tCount=e.touches.length;fired=false;if(holdT){clearTimeout(holdT);holdT=null;}
  if(view!=='res'||e.touches.length!==1||$('cfg').className==='on'||suggOn)return;
  var t=e.touches[0];touchMoved=false;tStartY=t.clientY;tStartX=t.clientX;tStartT=Date.now();
- if(Date.now()-lastScroll<220){applyForce(prodAt(t.clientX,t.clientY));} // dedo parou a rolagem: troca na hora, debaixo do dedo
+ if(e.target.closest&&(e.target.closest('#hdr')||e.target.closest('#tab')))return;
+ if(Date.now()-lastScroll<260){var x=t.clientX,y=t.clientY;holdT=setTimeout(function(){holdT=null;if(!touchMoved&&view==='res')fire(x,y);},120);} // dedo parou a rolagem: 1 toque basta
 },{passive:true});
-document.addEventListener('touchmove',function(e){if(e.touches.length===1&&(Math.abs(e.touches[0].clientY-tStartY)>10||Math.abs(e.touches[0].clientX-tStartX)>10))touchMoved=true;},{passive:true});
-// toque em QUALQUER lugar da tela de resultados (sem arrastar) → abre o produto forçado
+document.addEventListener('touchmove',function(e){if(e.touches.length===1&&(Math.abs(e.touches[0].clientY-tStartY)>10||Math.abs(e.touches[0].clientX-tStartX)>10)){touchMoved=true;if(holdT){clearTimeout(holdT);holdT=null;}}},{passive:true});
 document.addEventListener('touchend',function(e){
- if(view!=='res'||tCount!==1||touchMoved||$('cfg').className==='on'||suggOn)return;
+ if(fired){e.preventDefault();fired=false;return;}
+ if(view!=='res'||tCount!==1||$('cfg').className==='on'||suggOn)return;
  var t=e.changedTouches[0],el=document.elementFromPoint(t.clientX,t.clientY);
- if(!el||el.closest('#hdr')||el.closest('#tab'))return;
- if(Date.now()-tStartT>900)return;
- e.preventDefault();
- applyForce(prodAt(t.clientX,t.clientY));
- openProduct();
+ if(el&&(el.closest('#hdr')||el.closest('#tab')))return;
+ if(touchMoved||Date.now()-tStartT>900)return;
+ e.preventDefault();fire(t.clientX,t.clientY);
 },{passive:false});
+document.addEventListener('touchcancel',function(){if(holdT){clearTimeout(holdT);holdT=null;}},{passive:true});
 $('vres').addEventListener('click',function(e){ // computador / reserva
- if(view!=='res')return;applyForce(prodAt(e.clientX,e.clientY));openProduct();
+ if(view!=='res')return;fired=false;fire(e.clientX,e.clientY);
 });
 
 /* ---------- ajustes (dois dedos para baixo) ---------- */
@@ -585,7 +633,7 @@ function openCfg(){
  tmpPhotos=C.photos.slice();thumbs();
  $('cTitle').value=C.title;$('cBrand').value=C.brand;$('cPrice').value=money(C.price).replace('R$ ','');$('cOld').value=C.old?money(C.old).replace('R$ ',''):'';
  $('cRate').value=String(C.rate).replace('.',',');$('cRev').value=C.rev;$('cBought').value=C.bought;$('cBadge').value=C.badge||'';$('cSpon').checked=!!C.spon;
- $('cBul').value=C.bullets;
+ $('cBul').value=C.bullets;$('cReal').checked=C.realFirst!==false;
  $('cfg').className='on';$('cfg').scrollTop=0;
 }
 function closeCfg(){$('cfg').className='';var a=document.activeElement;if(a&&a.blur)a.blur();}
@@ -599,20 +647,20 @@ $('cSave').addEventListener('click',function(){
  C.photos=tmpPhotos.slice();C.title=$('cTitle').value.trim()||DEF.title;C.brand=$('cBrand').value.trim()||DEF.brand;
  C.price=parseMoney($('cPrice').value)||DEF.price;C.old=parseMoney($('cOld').value);if(C.old&&C.old<=C.price)C.old=0;
  C.rate=Math.max(1,Math.min(5,parseFloat(String($('cRate').value).replace(',','.'))||4.8));C.rev=parseInt(String($('cRev').value).replace(/\D/g,''),10)||0;
- C.bought=$('cBought').value;C.badge=$('cBadge').value;C.spon=$('cSpon').checked;C.bullets=$('cBul').value;
+ C.bought=$('cBought').value;C.badge=$('cBadge').value;C.spon=$('cSpon').checked;C.bullets=$('cBul').value;C.realFirst=$('cReal').checked;
  saveCfg();closeCfg();
  if(forcedEl&&view==='res'){forcedEl.innerHTML=rowHTML(forced(),forcedEl._i||0);}
- if(view==='prod')buildProduct();
+ if(view==='prod'&&curProd&&curProd.forced)buildProduct(forced());
  toast('Salvo');
 });
-$('cReset').addEventListener('click',function(){closeCfg();cart=0;$('cartn').textContent='0';goHome(true);});
-$('cDefault').addEventListener('click',function(){if(!confirm('Voltar ao produto padrão (urso)? As fotos escolhidas serão apagadas.'))return;var keep={auto:C.auto,autoS:C.autoS,total:C.total};C=JSON.parse(JSON.stringify(DEF));C.auto=keep.auto;C.autoS=keep.autoS;C.total=keep.total;saveCfg();openCfg();});
+$('cReset').addEventListener('click',function(){closeCfg();closeViewer();cart=0;$('cartn').textContent='0';goHome(true);});
+$('cDefault').addEventListener('click',function(){if(!confirm('Voltar ao produto padrão (urso)? As fotos escolhidas serão apagadas.'))return;var keep=C.realFirst;C=JSON.parse(JSON.stringify(DEF));C.realFirst=keep;saveCfg();openCfg();});
 $('cfg').addEventListener('click',function(e){if(e.target.id==='cfg')closeCfg();});
 
 /* ---------- início ---------- */
 buildHome();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
-window.__amz={openCfg:openCfg,doSearch:doSearch,applyForce:applyForce,prodAt:prodAt,openProduct:openProduct};
+window.__amz={openCfg:openCfg,doSearch:doSearch,applyForce:applyForce,prodAt:prodAt,openProduct:openProduct,fire:function(x,y){fired=false;fire(x,y);},openViewer:openViewer,dropBear:dropBear};
 })();
 </script>
 </body>
